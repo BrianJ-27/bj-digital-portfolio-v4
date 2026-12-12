@@ -1,6 +1,6 @@
 const discoverPic = new URL('./../assets/images/web-discover-project-pic.jpg', import.meta.url);
 const tvsAdpPic = new URL('../assets/images/email-tvs-transactional-ODP-Reminder-project-pics.jpg', import.meta.url);
-const macysRegPic = new URL('../assets/images/web-macys-quick-reg-form-project-pic.jpg', import.meta.url);
+const marvelGamePic = new URL('../assets/images/web-marvel-word-guesser-project-pic.jpg', import.meta.url);
 const gerberLn4998Pic = new URL('../assets/images/email-gerber-promo-green-ln-4998-project-pics.jpg', import.meta.url);
 const dssFrameworkPic = new URL('../assets/images/web-DSS-framework-project-pic.jpg', import.meta.url);
 const attBarbiePic = new URL('../assets/images/email-ATT-Movies-Newsletter-Barbie-project-pics.jpg', import.meta.url);
@@ -36,13 +36,13 @@ const cardsData = [
   },
   {
     id: 3,
-    image: macysRegPic,
-    altText: 'Macys Quick Reg Form',
-    title: 'Macys Quick Reg Form',
-    techTools: 'HTML, CSS, JavaScript',
-    liveLink: "https://test-quick-reg-form-header-footer.netlify.app/",
-    copy: 'Macy’s Quick Reg Form built with complex custom validation, semantic HTML, and accessible markup for efficient, user-friendly registration.',
-    gitLink: "#",
+    image: marvelGamePic,
+    altText: 'Marvel Word Guesser game screen with letter tiles and an on-screen keyboard',
+    title: 'Marvel Word Guesser',
+    techTools: 'HTML, SCSS, JavaScript',
+    liveLink: "https://marvel-word-guesser.netlify.app/",
+    copy: 'A Marvel-themed, mobile-first word guessing game built with object-oriented vanilla JavaScript (ES6 classes), an on-screen keyboard, and smooth SCSS transitions.',
+    gitLink: "https://github.com/BrianJ-27/web-game-show-app",
     type: 'web',
   },
   {
