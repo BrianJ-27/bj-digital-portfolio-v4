@@ -1,0 +1,178 @@
+// **************************************
+// CONTACT
+// **************************************
+@use "../utilities" as *;
+
+$error: hsl(4, 85%, 66%);
+$label-space: 2rem; // room above each field where the label lands
+$field-pad: 1.1rem;
+
+.contact {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(1.75rem, 1rem + 4vw, 4.5rem);
+  border-radius: calc(var(--radius-lg) + 12px);
+  background: linear-gradient(160deg, hsla(273, 58%, 24%, 0.92) 0%, hsla(270, 50%, 18%, 0.9) 55%, hsla(262, 40%, 12%, 0.92) 100%);
+
+  @include mq('lg') {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  &__title {
+    font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+
+    span {
+      display: block;
+      color: var(--clr-accent-color);
+    }
+  }
+
+  &__lede {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem);
+    color: var(--clr-text-muted);
+  }
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+}
+
+.eyebrow--lavender {
+  color: var(--clr-accent-color4);
+  margin-bottom: 1.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid hsla(256, 100%, 83%, 0.25);
+  background: hsla(273, 50%, 30%, 0.45);
+  font-family: var(--fp-font-main), var(--fp-font-fallback);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), background-color 0.35s var(--ease);
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    border-color: hsla(39, 72%, 82%, 0.6);
+    background: hsla(273, 50%, 36%, 0.6);
+  }
+}
+
+.contact__form {
+  display: grid;
+  gap: 1rem;
+}
+
+.input__field {
+  position: relative;
+  padding-top: $label-space;
+
+  input,
+  textarea {
+    width: 100%;
+    padding: $field-pad 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid hsla(256, 100%, 83%, 0.12);
+    background: hsla(266, 50%, 7%, 0.55);
+    color: var(--clr-text-light);
+    font-size: 1.05rem;
+    outline: none;
+    transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+
+    // The hint text only shows once the label has moved out of the way
+    &::placeholder {
+      color: transparent;
+      transition: color 0.3s ease;
+    }
+
+    &:focus {
+      border-color: var(--clr-accent-color4);
+      box-shadow: 0 0 0 4px hsla(273, 73%, 55%, 0.2);
+
+      &::placeholder {
+        color: var(--clr-text-muted);
+      }
+    }
+  }
+
+  textarea {
+    min-height: 170px;
+    resize: vertical;
+  }
+
+  // At rest the label sits inside the field like a placeholder
+  label {
+    position: absolute;
+    left: 1.25rem;
+    top: calc(#{$label-space} + #{$field-pad});
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--clr-text-muted);
+    pointer-events: none;
+    transition: top 0.35s var(--ease), left 0.35s var(--ease), color 0.3s ease, font-weight 0.3s ease;
+  }
+
+  // On focus, or once filled in, it lands just above the field
+  input:focus ~ label,
+  input:not(:placeholder-shown) ~ label,
+  textarea:focus ~ label,
+  textarea:not(:placeholder-shown) ~ label {
+    top: 0;
+    left: 0;
+    font-weight: 600;
+    color: var(--clr-text-light);
+  }
+}
+
+.btn--gold {
+  width: 100%;
+  min-height: 60px;
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  color: var(--clr-primary-color);
+  background: var(--clr-accent-color);
+  box-shadow: 0 14px 34px -14px hsla(39, 72%, 70%, 0.6);
+
+  &:hover {
+    background: hsl(39, 80%, 87%);
+    box-shadow: 0 18px 40px -14px hsla(39, 72%, 70%, 0.75);
+  }
+}
+
+// --- Validation Styles ---
+.error-message {
+  display: none;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: $error;
+}
+
+.input__field input:invalid:not(:placeholder-shown),
+.input__field textarea:invalid:not(:placeholder-shown) {
+  border-color: $error;
+}
+
+.input__field input:invalid:not(:placeholder-shown) ~ .error-message,
+.input__field textarea:invalid:not(:placeholder-shown) ~ .error-message {
+  display: block;
+}
+
+.input__field input:invalid:not(:placeholder-shown) ~ label,
+.input__field textarea:invalid:not(:placeholder-shown) ~ label {
+  color: $error;
+}
+// --- Validation Styles End ---
