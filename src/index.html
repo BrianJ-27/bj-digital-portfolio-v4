@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Explore Brian B. Johnson's digital portfolio showcasing innovative web and email development projects and accessible designs. View it now!">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0714">
+  <link rel="canonical" href="https://bj-digital-portfolio-v4.netlify.app/">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./sass/main.scss">
+  <link rel="icon" href="./assets/images/apple-touch-icon.png" type="image/png">
+  <title>Brian's Web Portfolio</title>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Galaxy video background -->
+  <div class="video-container" aria-hidden="true">
+    <video class="video-background" autoplay muted playsinline loop id="myVideo"
+      poster="./assets/images/poster-video-bg-img.webp">
+      <source src="./assets/images/galaxy-background-ios.mp4" type="video/mp4"> <!-- iOS Safari -->
+      <source src="./assets/images/glaxy-background-webM-android.webm" type="video/webm"> <!-- Chrome/Android -->
+    </video>
+  </div>
+
+  <header class="site-header glass">
+    <a href="#home" class="site-header__logo" aria-label="Home. Brian Johnson Digital Portfolio">
+      <img width="44" height="44" src="./assets/images/BJ_Header_Logo.png" alt="Brian Johnson. Digital Portfolio. Home.">
+    </a>
+    <!--main navigation-->
+    <nav aria-label="Main Navigation" class="main-nav" id="main-nav">
+      <ul class="main-nav__list">
+        <li><a class="main-nav__link" href="#home">Home</a></li>
+        <li><a class="main-nav__link" href="#about">The Scoop</a></li>
+        <li><a class="main-nav__link" href="#projects">Portfolio</a></li>
+        <li><a class="main-nav__link" href="#contact">Get in Touch</a></li>
+        <li><a class="main-nav__link main-nav__link--resume" target="_blank" rel="noopener"
+            href="./assets/images/May-2026-Brian-Johnson-Professional-Resume-1-page.pdf">Resume</a></li>
+      </ul>
+    </nav>
+    <!--hamburger menu hidden on desktop, shown on mobile-->
+    <button type="button" class="hamburger" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+    </button>
+  </header>
+
+  <section id="home" class="hero section" aria-label="hero banner">
+    <p class="pill reveal-in">Email / Web Developer</p>
+    <p class="hero__title reveal-in reveal-in--d1">Crafting unforgettable <span class="shine">digital experiences.</span></p>
+    <p class="hero__lede reveal-in reveal-in--d2">I'm Brian, and I code accessible, responsive emails and websites that look sharp in every inbox and on every screen.</p>
+    <ul class="hero__actions reveal-in reveal-in--d3">
+      <li><a class="btn btn--primary" href="#projects">See my work</a></li>
+      <li><a class="btn btn--ghost" href="#contact">Get in touch</a></li>
+      <li><a class="social" href="https://github.com/BrianJ-27" target="_blank" rel="noopener noreferrer"
+          aria-label="Visit my GitHub profile."><svg aria-hidden="true"><use href="#github"></use></svg></a></li>
+      <li><a class="social" href="https://codepen.io/your-work" target="_blank" rel="noopener noreferrer"
+          aria-label="Visit my CodePen profile."><svg aria-hidden="true"><use href="#codepen"></use></svg></a></li>
+      <li><a class="social" href="https://www.linkedin.com/in/brian-johnson-45161688" target="_blank"
+          rel="noopener noreferrer" aria-label="Visit my LinkedIn profile."><svg aria-hidden="true"><use href="#linkedin"></use></svg></a></li>
+    </ul>
+    <ul class="stats reveal-in reveal-in--d4" aria-label="accomplishments">
+      <li class="stats__item glass"><strong class="stats__number">7</strong> Years of experience</li>
+      <li class="stats__item glass"><strong class="stats__number">320+</strong> Code reviews performed</li>
+      <li class="stats__item glass"><strong class="stats__number">40</strong> Projects completed</li>
+    </ul>
+  </section>
+
+  <main id="main">
+    <h1 class="sr-only">Brian's Online Web Portfolio</h1>
+
+    <section class="section" id="about">
+      <article class="about glass reveal">
+        <p class="eyebrow">01 · About</p>
+        <h2 class="section__title">The Scoop On Me</h2>
+        <p class="about__text">Hey! I&#39;m Brian a.k.a. BJ. As a Professional Email &amp; Web Developer, I
+          love coding email templates and building SPA landing pages as well as personalized websites. I aim to
+          create user-friendly and responsive experiences for diverse online audiences, so that your content can
+          reach more people.</p>
+        <img src="./assets/images/about_me_headshot.png" alt="" class="about__img" width="320" height="320" loading="lazy">
+      </article>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <p class="eyebrow reveal">02 · Portfolio</p>
+      <h2 id="projects-title" class="section__title title__secondary--projects reveal">All Projects</h2>
+      <fieldset class="filters reveal">
+        <legend class="sr-only">Filter projects</legend>
+        <button type="button" class="cta__project" data-type="email" aria-pressed="false">Email</button>
+        <button type="button" class="cta__project cta__project--active" data-type="all" aria-pressed="true">All</button>
+        <button type="button" class="cta__project" data-type="web" aria-pressed="false">Web</button>
+      </fieldset>
+      <ul class="slider__cards cards" aria-live="polite">
+        <!--Dynamically Generated Project Cards-->
+      </ul>
+    </section>
+
+    <section class="section skills" aria-labelledby="skills-title">
+      <p class="eyebrow reveal">03 · Skills</p>
+      <h2 id="skills-title" class="section__title reveal">What I work with</h2>
+      <article class="skills__card glass reveal">
+        <h3 class="skills__title">My Technologies</h3>
+        <ul class="skills__grid">
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#html-icon"></use></svg>HTML</li>
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#css3"></use></svg>CSS</li>
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#javaScript"></use></svg>JavaScript</li>
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#sass"></use></svg>Sass</li>
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#react"></use></svg>React</li>
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#vue"></use></svg>Vue</li>
+        </ul>
+      </article>
+      <article class="skills__card glass reveal">
+        <h3 class="skills__title">My Web Tool Kit</h3>
+        <ul class="skills__grid">
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#git-branch-icon"></use></svg>Git</li>
+          <li><svg viewBox="0 0 80 80" aria-hidden="true" class="icon--github"><use href="#github"></use></svg>GitHub</li>
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#vscode-icon"></use></svg>VS Code</li>
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#figma-icon"></use></svg>Figma</li>
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#dreamweaver"></use></svg>Dreamweaver</li>
+          <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#litmus"></use></svg>Litmus</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <article class="contact glass reveal">
+        <header class="contact__intro">
+          <p class="eyebrow eyebrow--lavender">Get in touch</p>
+          <h2 id="contact-title" class="contact__title">Facing a coding challenge? <span>Let's tackle it.</span></h2>
+          <p class="contact__lede">Tell me about your email or web project, and I'll get back to you.</p>
+          <ul class="contact__socials">
+            <li><a class="chip" href="https://github.com/BrianJ-27" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a class="chip" href="https://codepen.io/your-work" target="_blank" rel="noopener noreferrer">CodePen</a></li>
+            <li><a class="chip" href="https://www.linkedin.com/in/brian-johnson-45161688" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </header>
+
+        <form name="contact" method="POST" data-netlify="true" class="contact__form">
+          <!-- This hidden input is REQUIRED for Netlify to identify the form -->
+          <input type="hidden" name="form-name" value="contact" />
+          <div class="input__field">
+            <input id="name" name="name" type="text" required spellcheck="false" minlength="2" placeholder="Jane Doe" autocomplete="name">
+            <label for="name">What's your name</label>
+            <p class="error-message">Name must be at least 2 characters.</p>
+          </div>
+
+          <div class="input__field">
+            <input id="emailname" name="emailname" type="email" required spellcheck="false" placeholder="jane@example.com" autocomplete="email">
+            <label for="emailname">Your email</label>
+            <p class="error-message">Please provide a valid email.</p>
+          </div>
+
+          <div class="input__field">
+            <textarea name="message" id="message" required placeholder="Tell me what you need help with" rows="5"></textarea>
+            <label for="message">What's the issue?</label>
+            <p class="error-message">This field is required.</p>
+          </div>
+
+          <button class="btn btn--gold" type="submit">Send it my way</button>
+        </form>
+      </article>
+      <!-- PURE HTML FORM FOR NETLIFY'S BOT - THIS WILL BE HIDDEN -->
+      <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+        <input type="text" name="name" />
+        <input type="email" name="emailname" />
+        <textarea name="message"></textarea>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Brian Johnson. All rights reserved.</p>
+    <a class="site-footer__top" href="#home">Back to top ↑</a>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
