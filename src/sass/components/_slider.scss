@@ -1,43 +1,49 @@
 // **************************************
-// CAROUSEL | SLIDER STYLES
+// PROJECTS LAYOUT
 // **************************************
-
 @use "../utilities" as *;
 
+.projects {
+  display: grid;
+  column-gap: 1rem;
 
-.slider__header {
-  max-width: 320px;
-}
-
-.slider-wrapper {
-  overflow-x: auto;
-  padding: 0 20px;
-  -ms-overflow-style: none; /* Hides scrollbar in IE/Edge */
-  scrollbar-width: none; /* Hides scrollbar in Firefox */
-  min-height: 630px;
-}
-
-.slider-wrapper::-webkit-scrollbar {
-  display: none; /* Hides scrollbar in Webkit browsers */
-}
-
-.slider__container {
-  margin-block: 3.125rem 4.375rem;
-  position: relative;
-}
-
-.slider__cards {
-  display: flex;
-  justify-content: flex-start;
-  flex-wrap: nowrap;
-  gap: 20px;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
   @include mq('md') {
-    gap: 30px;
+    grid-template-columns: 1fr auto;
+
+    .filters {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: end;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .filters {
+    justify-self: start;
+    margin-bottom: 2rem;
+
+    @include mq('md') {
+      margin-bottom: 1rem;
+    }
+  }
+
+  .cards {
+    grid-column: 1 / -1;
+    margin-top: 1rem;
   }
 }
 
-.slider__cards::-webkit-scrollbar {
-  display: none;
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mq('lg') {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
 }

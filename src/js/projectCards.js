@@ -1,99 +1,69 @@
-import cardsData from './data.js'
+import cardsData from './data.js';
 import filterCards from './filter.js';
 
 const projectTitle = document.querySelector('.title__secondary--projects');
-const cardContainer = document.querySelector(".slider__cards");
+const cardContainer = document.querySelector('.slider__cards');
 
-  // Set initial heading text dynamically
-  projectTitle.textContent = 'All Projects';
+const headings = {
+  all: 'All Projects',
+  web: 'Web Projects',
+  email: 'Email Projects',
+};
 
 /**
- * Handles clicks on project card CTAs by updating the active button class and
- * filtering card displays based on the selected project type.
- * @param {Event} e - The event object from the click event.
+ * Handles clicks on the project filter buttons: updates the active button,
+ * filters the cards by type and updates the heading.
  */
-const projectCardClickHandler = (e) => {
-  document.querySelectorAll('.cta__project').forEach(button => {
+const projectCardClickHandler = () => {
+  const buttons = document.querySelectorAll('.cta__project');
+  buttons.forEach((button) => {
     button.addEventListener('click', (e) => {
       const selectedType = e.currentTarget.getAttribute('data-type');
 
-      // Update active button class
-      document.querySelectorAll('.cta__project').forEach(btn => btn.classList.remove('cta__project--active'));
+      buttons.forEach((btn) => {
+        btn.classList.remove('cta__project--active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
       e.currentTarget.classList.add('cta__project--active');
+      e.currentTarget.setAttribute('aria-pressed', 'true');
 
-      // Filter and display cards
-      const filteredCards = filterCards(selectedType);
-      displayCards(filteredCards);
-
-      // Update Heading text based on selected type
-      let headingText = "All Projects";
-      if (selectedType === 'web') {
-        headingText = 'Web Projects';
-      } else if (selectedType === 'email') {
-        headingText = 'Email Projects';
-      }
-      projectTitle.textContent = headingText;
+      displayCards(filterCards(selectedType));
+      projectTitle.textContent = headings[selectedType] || headings.all;
     });
   });
-
-}
+};
 
 /**
- * Returns a string of HTML for a single project card component.
- * @param {{ image: string, title: string, liveLink: string, copy: string, gitLink: string }} cardData
- * An object containing the data for the card, with keys image, title, liveLink, copy, and gitLink.
- * @returns {string} The HTML for the card component.
+ * Returns the HTML for one project card.
  */
-
-function createCard({ image, altText, title, liveLink, techTools, copy, gitLink }) {
+function createCard({ image, altText, title, liveLink, techTools, copy, gitLink, type }, index) {
+  const hasCode = gitLink && gitLink !== '#';
   return `
-   <li class="card">
-        <div class="card-content glass3d">
-            <div class="card-image">
-                <div class="card-image-container">
-                <a class="card-link" href="${liveLink}" target="_blank" rel="noopener noreferrer">
-                    <img src="${image}" alt="${altText}">
-                </a>
-                </div>
-                <div class="card-glow"></div>
-            </div>
-            <div class="card-info">
-                <h2 class="card-name">${title}</h2>
-                <p class="card-title">Tools: ${techTools}</p>
-                <p class="card-bio">${copy}</p>
-                <div class="card-actions">
-                  <a href="${liveLink}" class="action-button primary">
-                        <span>Live Link</span>
-
-                    </a>
-                  <a href="${gitLink}" class="action-button secondary">
-                        <span>View Code</span>
-                    </a>
-                </div>
-            </div>
-        </div>
+    <li class="card" style="--i:${index}">
+      <article class="card__inner glass">
+        <a class="card__media" href="${liveLink}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-tag="${type === 'email' ? 'Email' : 'Web'}">
+          <img src="${image}" alt="${altText}" loading="lazy" width="800" height="560">
+        </a>
+        <h3 class="card__title">${title}</h3>
+        <p class="card__tools">Tools: ${techTools}</p>
+        <p class="card__copy">${copy}</p>
+        <p class="card__actions">
+          <a href="${liveLink}" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Live Link<span class="sr-only"> for ${title}</span></a>
+          ${hasCode ? `<a href="${gitLink}" class="btn btn--ghost btn--sm" target="_blank" rel="noopener noreferrer">View Code<span class="sr-only"> for ${title}</span></a>` : ''}
+        </p>
+      </article>
     </li>
   `;
 }
 
-
 /**
- * Takes an array of card data and displays it as a list of project cards
- * inside the element with class "slider__cards".
- *
- * @param {object[]} filteredCards An array of card data, with each element
- *      containing the keys image, title, liveLink, copy, and gitLink.
+ * Renders a list of project cards into the card container.
  */
 function displayCards(filteredCards) {
-  let cardsHTML = '';
-  filteredCards.forEach((card) => {
-    cardsHTML += createCard(card);
-  });
-  cardContainer.innerHTML = cardsHTML;
+  cardContainer.innerHTML = filteredCards.map(createCard).join('');
 }
 
+// Initial display of all cards when the page loads
+displayCards(cardsData);
 
- // Initial display of all cards when the page loads
- displayCards(cardsData);
-
-export default  projectCardClickHandler ;
+export default projectCardClickHandler;

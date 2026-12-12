@@ -3,8 +3,8 @@
   "version": "1.0.0",
 "scripts": {
   "clean": "rimraf .parcel-cache dist",
-  "start": "rimraf dist && copyfiles -u 1 static/bj-icon-map.svg dist && parcel src/index.html --dist-dir dist --open",
-  "build": "npm run clean && parcel build src/index.html --public-url ./ && copyfiles -u 1 static/bj-icon-map.svg dist"
+  "start": "rimraf dist && copyfiles -u 1 static/bj-icon-map.svg dist && copyfiles -u 1 \"src/assets/images/*.pdf\" dist && parcel src/index.html --dist-dir dist --open",
+  "build": "npm run clean && parcel build src/index.html --public-url ./ && copyfiles -u 1 static/bj-icon-map.svg dist && copyfiles -u 1 \"src/assets/images/*.pdf\" dist"
 },
   "keywords": [],
   "author": "",

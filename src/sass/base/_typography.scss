@@ -1,163 +1,56 @@
 // **************************************
-// TYPOGRAPHY STYLES
+// TYPOGRAPHY
 // **************************************
 @use "../utilities" as *;
 
-/*----HEADING STYLES----*/
-:is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--fp-font-main);
-  text-wrap: balance;
+h1,
+h2,
+h3,
+.hero__title {
+  font-family: var(--fp-font-main), var(--fp-font-fallback);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
-:is(div, p, span, a, li, label, button) {
-  font-family: var(--fp-font-secondary);
- text-wrap: pretty;
+.section__title {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  margin-bottom: 1rem;
 }
 
-// h1 styles
-.title__primary {
-  font-family: var(--fp-font-main);
-  @extend %text-modules;
-  margin-block: px-to-rems(50px) px-to-rems(16px);
-  @include text-prop(
-    $size: clamp(px-to-rems(35px), 10.5vw, 5rem),
-    $f-weight: 400,
-    $l-height: 1.2,
-    $color: var(--clr-text-light)
+.eyebrow {
+  font-family: var(--fp-font-main), var(--fp-font-fallback);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clr-accent-color);
+  margin-bottom: 0.75rem;
+}
+
+// Slow light sweep across a headline
+.shine {
+  background: linear-gradient(
+    90deg,
+    var(--clr-text-light) 0%,
+    var(--clr-accent-color4) 30%,
+    var(--clr-accent-color3) 50%,
+    var(--clr-accent-color) 65%,
+    var(--clr-text-light) 80%
   );
-  @media screen and (min-width: 600px) {
-    margin-top: px-to-rems(90px);
-  }
-  @include mq("md") {
-    margin-top: unset;
-    @include text-prop(
-      $size: clamp(px-to-rems(40px), 5vw, 5rem),
-    )
-  }
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 8s ease-in-out infinite;
 }
 
-// h2 styles
-.title__secondary {
-  @include text-prop(
-    $size: clamp(0.875rem, 4vw, 1.2rem),
-    $f-weight: 500,
-    $color: var(--clr-text-light)
-  );
-  @extend %text-modules;
-  &--dark {
-    @extend %center-text;
-    @include text-prop(
-      $size: clamp(px-to-rems(26px), 7.5vw, px-to-rems(56px)),
-      $f-weight: 700,
-      $color: var(--clr-text-light)
-    );
-   margin-bottom: px-to-rems(12px);
-   @include mq("md") {
-    text-align: left;
-    margin-top: px-to-rems(30px);
-    @include text-prop(
-      $size: clamp(px-to-rems(20px), 2.75vw, px-to-rems(40px)),
-    );
+@keyframes shine {
+  0%,
+  100% {
+    background-position: 100% 0;
   }
-   @include mq("lg") {
-    margin-top: px-to-rems(50px);
-
-   }
+  50% {
+    background-position: 0 0;
   }
-
-  &--projects {
-    margin-bottom: px-to-rems(30px);
-    @include text-prop(
-      $size: clamp(px-to-rems(26px), 6vw, px-to-rems(32px)),
-      $f-weight: 700,
-      $color: var(--clr-text-light)
-    );
-    @extend %center-text;
-    @include mq("md") {
-      margin-bottom: unset;
-      text-align: left;
-      padding-left: 20px;
-      padding-right: 18%;
-    }
-  }
-
-  &--skills {
-    @include text-prop(
-      $size: clamp(px-to-rems(26px), 7.5vw, px-to-rems(32px)),
-      $color: var(--clr-text-light)
-    );
-    @extend %center-text;
-    margin-bottom: px-to-rems(30px);
-    @include mq("md") {
-      text-align: left;
-    }
-
-  }
-}
-
-/*----CONTENT STYLES----*/
-// p styles
-.content {
-  @include text-prop(
-    $size: px-to-rems(18px),
-    $f-weight: 800,
-    $color: var(--clr-text-color)
-  );
-
-  &--about-me {
-    @include text-prop(
-      $size: clamp(px-to-rems(16px), 5vw, px-to-rems(36px)),
-      $l-height: 1.4,
-      $f-weight: 400,
-      $color: var(--clr-text-light)
-    );
-    @include mq("md") {
-      @include text-prop(
-        $size: clamp(px-to-rems(15px), 2vw, px-to-rems(28px)),
-      );
-    }
-    @include mq("lg") {
-      @include text-prop(
-        $size: clamp(px-to-rems(18px), 2vw, px-to-rems(28px)),
-      );
-    }
-     @media (prefers-color-scheme: dark) {
-      color: var(--clr-text-light);
-     }
-  }
-
-
-  &--stats {
-    @include text-prop(
-      $size: clamp(px-to-rems(12px), 2vw, px-to-rems(28px)),
-      $l-height: 1.2,
-      $f-weight: 400,
-      $color: var(--clr-text-light)
-    );
-  }
-
-  &--large {
-    font-size: clamp(3rem, 6.25vw, 5rem);
-  }
-}
-
-.subtitle {
-  @include text-prop(
-    $size: clamp(1.25rem, 6.5vw, 2.5rem),
-    $f-weight: 400,
-    $color: var(--clr-accent-color)
-  );
-
-
-  &--projects {
-    border-bottom: 1px solid var(--clr-accent-color);
-    @include text-prop($size: clamp(0.875rem, 4vw, 1.125rem),)
-  }
-
-  @include mq("md") {
-    @include text-prop(
-      $size: clamp(1.25rem, 4vw, 2.5rem),
-    )
-  }
-
 }

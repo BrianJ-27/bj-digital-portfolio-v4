@@ -1,188 +1,71 @@
 // **************************************
 // BASE STYLES
 // **************************************
-
 @use "../utilities" as *;
 
-/*-----BASE GLOBAL STYLES------*/
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-   scroll-behavior: smooth;
-}
-
-#about,
-#projects{
-  scroll-margin-top: 100px;
-}
-
-
-html,
-body {
-  @extend %body-properties;
-  // max-width: 1300px;
-  // margin-inline: auto;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: radial-gradient(125% 125% at 50% 90%, #000000 40%, hsl(266, 35%, 17%) 100%)
+  font-family: var(--fp-font-secondary), var(--fp-font-fallback);
+  line-height: 1.6;
+  color: var(--clr-text-light);
+  background:
+    radial-gradient(120% 80% at 50% 0%, hsla(266, 49%, 22%, 0.55) 0%, transparent 60%),
+    var(--clr-bg-night);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-.body__container {
-  background-color: transparent;
-  max-width: 1300px;
-  margin-inline: auto;
-}
-
-main {
-overflow: hidden;
-}
-
-.video-container {
-  position: fixed; /* or absolute, depending on your layout */
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+body.nav-open {
   overflow: hidden;
-  z-index: -1; /* This is crucial for placing the video behind other content */
-}
 
-#myVideo {
-  min-width: 100%;
-  min-height: 100%;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-header {
-  padding: 2.5rem 0;
-  z-index: 1;
-  width: 100vw;
   @include mq('md') {
-
-
+    overflow: auto;
   }
-  @include mq('lg') {
-    width: inherit;
-    border-radius: 20px;
-  }
-}
-
-footer {
-  margin-block-start: 2rem;
-  background-color: var(--clr-accent-color);
-  color: var(--clr-primary-color);
-  text-align: center;
-  padding: 2rem;
-  font-size: clamp(1rem, 2vw, 1.5rem);
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
-  min-height: 100px;
-}
-
-
- .glass3d {
-  --filter-glass3d: blur(10px) brightness(0.67) saturate(2.5);
-  --color-glass3d: hsla(273, 43%, 47%, 0.1);
-  --noise-glass3d: url("https://www.transparenttextures.com/patterns/egg-shell.png");
-
-  position: relative;
-  z-index: 0;
-  box-shadow:
-    0 0 0.75px hsl(205 20% 10% / 0.2),
-    0.7px 0.8px 1.2px -0.4px hsl(205 20% 10% / 0.1),
-    1.3px 1.5px 2.2px -0.8px hsl(205 20% 10% / 0.1),
-    2.3px 2.6px 3.9px -1.2px hsl(205 20% 10% / 0.1),
-    3.9px 4.4px 6.6px -1.7px hsl(205 20% 10% / 0.1),
-    6.5px 7.2px 10.9px -2.1px hsl(205 20% 10% / 0.1),
-    8px 9px 14px -2.5px hsl(205 20% 10% / 0.2);
-}
-
-
-  .glass3d::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: 20px;
-  overflow: hidden;
-  z-index: 3;
-  -webkit-backdrop-filter: var(--filter-glass3d);
-  backdrop-filter: var(--filter-glass3d);
-  background-color: var(--color-glass3d);
-  background-image: var(--noise-glass3d);
-  background-size: 100px;
-  background-repeat: repeat;
-}
-
-.glass3d::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: 20px;
-  overflow: hidden;
-  z-index: 5;
-  box-shadow:
-    inset 2px 2px 1px -3px hsl(205 20% 90% / 0.8),
-    inset 4px 4px 2px -6px hsl(205 20% 90% / 0.3),
-    inset 1.5px 1.5px 1.5px -0.75px hsl(205 20% 90% / 0.15),
-    inset 1.5px 1.5px 0.25px hsl(205 20% 90% / 0.03),
-    inset 0 0 0.25px 0.5px hsl(205 20% 90% / 0.03);
-}
-
-.glass3d > * {
-  position: relative;
-  z-index: 6;
-}
-
- @include mq("md") {
- .glass3d {
-  z-index: 4;
- }
-
-}
-
-
-img {
-  display: block;
-  object-fit: cover;
 }
 
 img,
 svg,
 video {
-  max-width: 100%;
-  height: auto;
-}
-
-video {
-  width: 100vw;
-  height: auto;
   display: block;
-  object-fit: cover;
-}
-
-.video-container video {
-  max-width: unset
-}
-
-p {
-  @extend %text-modules;
+  max-width: 100%;
 }
 
 a {
-  @extend %link-properties;
+  color: inherit;
 }
 
-/*visually hidden */
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--clr-accent-color);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--clr-accent-color2);
+  color: var(--clr-text-light);
+}
+
 .sr-only {
-  position: absolute;
+  position: absolute !important;
   width: 1px;
   height: 1px;
   padding: 0;
@@ -193,9 +76,35 @@ a {
   border: 0;
 }
 
-.padB40 {
-  padding-bottom: px-to-rems(40px);
-  @include mq('md') {
-    padding-bottom: unset;
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--clr-accent-color);
+  color: var(--clr-primary-color);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.3s var(--ease);
+
+  &:focus {
+    transform: translateY(0);
   }
+}
+
+// Frosted glass surface used across the site
+.glass {
+  background: linear-gradient(160deg, var(--glass-highlight), transparent 40%), var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 20px 50px -24px hsla(266, 80%, 2%, 0.8), inset 0 1px 0 hsla(0, 0%, 100%, 0.06);
+}
+
+// Sections get focus after an in-page link click; they don't need a ring.
+[tabindex="-1"]:focus {
+  outline: none;
 }

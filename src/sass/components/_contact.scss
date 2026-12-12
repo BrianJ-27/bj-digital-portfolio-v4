@@ -1,201 +1,178 @@
 // **************************************
-// CONTACT FORM STYLES
+// CONTACT
 // **************************************
-
 @use "../utilities" as *;
 
-form {
-  @include mq("md") {
-    width: 80%;
-    margin-inline: auto;
+$error: hsl(4, 85%, 66%);
+$label-space: 2rem; // room above each field where the label lands
+$field-pad: 1.1rem;
+
+.contact {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(1.75rem, 1rem + 4vw, 4.5rem);
+  border-radius: calc(var(--radius-lg) + 12px);
+  background: linear-gradient(160deg, hsla(273, 58%, 24%, 0.92) 0%, hsla(270, 50%, 18%, 0.9) 55%, hsla(262, 40%, 12%, 0.92) 100%);
+
+  @include mq('lg') {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  &__title {
+    font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+
+    span {
+      display: block;
+      color: var(--clr-accent-color);
+    }
+  }
+
+  &__lede {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem);
+    color: var(--clr-text-muted);
+  }
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
   }
 }
 
-.form__container {
-  max-width: 86%;
-  margin-inline: auto;
-  margin-block-start: 2rem;
-  padding-inline: px-to-rems(30px);
-  padding-block: px-to-rems(65px);
-  color: var(--clr-text-light);
-  @include mq("md") {
-    padding-block: px-to-rems(45px) px-to-rems(80px);
-    max-width: unset;
-    margin-inline: unset;
-  }
-  &--title {
-    @include text-prop(
-      $size: px-to-rems(30px),
-      $f-weight: 700,
-      $l-height: 1.3
-    );
-    margin-bottom: px-to-rems(24px);
-  }
+.eyebrow--lavender {
+  color: var(--clr-accent-color4);
+  margin-bottom: 1.5rem;
+}
 
-  &--subtitle {
-    @include text-prop(
-      $size: clamp(px-to-rems(36px), 5vw, px-to-rems(40px)),
-      $f-weight: 700,
-      $l-height: 1.2,
-      $color: var(--clr-accent-color)
-    );
-    margin-bottom: px-to-rems(40px);
-  }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid hsla(256, 100%, 83%, 0.25);
+  background: hsla(273, 50%, 30%, 0.45);
+  font-family: var(--fp-font-main), var(--fp-font-fallback);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), background-color 0.35s var(--ease);
 
-  &--cta {
-    margin-top: 1.5rem;
-    padding-block: px-to-rems(14px);
-    border-radius: 10px;
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    border-color: hsla(39, 72%, 82%, 0.6);
+    background: hsla(273, 50%, 36%, 0.6);
+  }
+}
+
+.contact__form {
+  display: grid;
+  gap: 1rem;
+}
+
+.input__field {
+  position: relative;
+  padding-top: $label-space;
+
+  input,
+  textarea {
     width: 100%;
-    cursor: pointer;
-    &:focus-visible {
-      outline: 4px dotted var(--clr-accent-color);
-      outline-offset: px-to-rems(8px);
+    padding: $field-pad 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid hsla(256, 100%, 83%, 0.12);
+    background: hsla(266, 50%, 7%, 0.55);
+    color: var(--clr-text-light);
+    font-size: 1.05rem;
+    outline: none;
+    transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+
+    // The hint text only shows once the label has moved out of the way
+    &::placeholder {
+      color: transparent;
+      transition: color 0.3s ease;
     }
-    @include text-prop(
-      $size: px-to-rems(24px),
-      $f-weight: 700,
-      $color: var(--clr-text-dark)
-    );
-    @include mq("md") {
-      width: 85%;
-      align-self: flex-end;
-      padding-block: px-to-rems(20px);
-    }
-    @include mq("lg") {
-      width: 60%;
-      max-width: 60%;
-    }
-    @media (prefers-color-scheme: dark) {
-      background-color: transparent;
-      color: var(--clr-text-light);
-      border: 4px solid var(--clr-text-light);
-      transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
-      &:hover {
-        background-color: var(--clr-accent-color);
-        color: var(--clr-primary-color);
+
+    &:focus {
+      border-color: var(--clr-accent-color4);
+      box-shadow: 0 0 0 4px hsla(273, 73%, 55%, 0.2);
+
+      &::placeholder {
+        color: var(--clr-text-muted);
       }
     }
   }
-}
 
-// --- Validation Styles Start ---
+  textarea {
+    min-height: 170px;
+    resize: vertical;
+  }
 
-// Hide error messages by default
-.error-message {
-  display: none;
-  position: absolute;
-  bottom: 1.5rem; // Position it below the input's bottom border
-  left: 0;
-  font-size: px-to-rems(14px);
-  color: #e74c3c; // A standard error red
-}
+  // At rest the label sits inside the field like a placeholder
+  label {
+    position: absolute;
+    left: 1.25rem;
+    top: calc(#{$label-space} + #{$field-pad});
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--clr-text-muted);
+    pointer-events: none;
+    transition: top 0.35s var(--ease), left 0.35s var(--ease), color 0.3s ease, font-weight 0.3s ease;
+  }
 
-// Style for invalid inputs and textareas that have been interacted with
-.input__field input:invalid:not(:placeholder-shown),
-.textarea__field textarea:invalid:not(:placeholder-shown) {
-  border-color: #e74c3c; // Change border to red
-}
-
-// Show the error message when the sibling input/textarea is invalid
-.input__field input:invalid:not(:placeholder-shown) ~ .error-message,
-.textarea__field textarea:invalid:not(:placeholder-shown) ~ .error-message {
-  display: block;
-}
-
-// --- Validation Styles End ---
-
-.input__field,
-.textarea__field {
-  position: relative;
-}
-
-.input__field input {
-  height: px-to-rems(60px);
-  width: 100%;
-  font-size: px-to-rems(18px);
-  padding-inline: px-to-rems(5px);
-  border: none;
-  border-bottom: 4px solid var(--clr-bg-blanco);
-  outline: none;
-  background-color: transparent;
-  margin-bottom: 3rem;
-  color: var(--clr-text-light);
-  &:focus {
-    border-color: var(--clr-accent-color);
+  // On focus, or once filled in, it lands just above the field
+  input:focus ~ label,
+  input:not(:placeholder-shown) ~ label,
+  textarea:focus ~ label,
+  textarea:not(:placeholder-shown) ~ label {
+    top: 0;
+    left: 0;
+    font-weight: 600;
+    color: var(--clr-text-light);
   }
 }
 
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: var(--clr-text-light) !important;
-}
-
-// --- CORRECTED FLOATING LABEL LOGIC ---
-
-// 1. Float the label when the input is focused OR when it contains text
-input:focus ~ label,
-input:not(:placeholder-shown) ~ label {
-  top: px-to-rems(-10px);
-  font-size: px-to-rems(16px);
-  color: var(--clr-accent-color);
-}
-
-// 2. Override the label color to red if the input is invalid
-input:invalid:not(:placeholder-shown) ~ label {
-  color: #e74c3c;
-}
-
-
-.input__field label {
-  position: absolute;
-  top: 30%;
-  left: px-to-rems(5px);
-  transform: translateY(-50%);
-  font-size: px-to-rems(18px);
-  color: var(--clr-text-light);
-  pointer-events: none;
-  transition: all 0.3s ease;
-}
-
-.textarea__field textarea {
-  height: px-to-rems(120px);
+.btn--gold {
   width: 100%;
-  background-color: transparent;
-  border: 4px solid var(--clr-bg-blanco);
-  color: var(--clr-text-light);
-  border-radius: 10px;
-  padding: 10px;
+  min-height: 60px;
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  color: var(--clr-primary-color);
+  background: var(--clr-accent-color);
+  box-shadow: 0 14px 34px -14px hsla(39, 72%, 70%, 0.6);
+
+  &:hover {
+    background: hsl(39, 80%, 87%);
+    box-shadow: 0 18px 40px -14px hsla(39, 72%, 70%, 0.75);
+  }
 }
 
-.textarea__field label {
-  margin-bottom: 1.5rem;
-  position: absolute;
-  top: 20%;
-  left: px-to-rems(12px);
-  transform: translateY(-50%);
-  font-size: px-to-rems(18px);
-  color: var(--clr-text-light);
-  pointer-events: none;
-  transition: all 0.3s ease;
-  border: none;
+// --- Validation Styles ---
+.error-message {
+  display: none;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: $error;
 }
 
-
-// 1. Float the label when the textarea is focused OR when it contains text
-textarea:focus ~ label,
-textarea:not(:placeholder-shown) ~ label {
-  top: px-to-rems(-16px);
-  left: 0;
-  font-size: px-to-rems(16px);
-  color: var(--clr-accent-color);
-  padding-inline: 4px; // Add padding so the text doesn't touch the border
+.input__field input:invalid:not(:placeholder-shown),
+.input__field textarea:invalid:not(:placeholder-shown) {
+  border-color: $error;
 }
 
-// 2. Override the label color to red if the textarea is invalid
-textarea:invalid:not(:placeholder-shown) ~ label {
-    color: #e74c3c;
+.input__field input:invalid:not(:placeholder-shown) ~ .error-message,
+.input__field textarea:invalid:not(:placeholder-shown) ~ .error-message {
+  display: block;
 }
+
+.input__field input:invalid:not(:placeholder-shown) ~ label,
+.input__field textarea:invalid:not(:placeholder-shown) ~ label {
+  color: $error;
+}
+// --- Validation Styles End ---
