@@ -114,25 +114,59 @@
 }
 
 // ---------- Hamburger ----------
+// Three lines of different lengths. Opening slides the outer lines together,
+// then turns them into an X; closing undoes it in the opposite order.
+$menu-open: cubic-bezier(0.76, 0, 0.24, 1);
+$menu-close: cubic-bezier(0.65, 0, 0.35, 1);
+
 .hamburger {
   display: inline-flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-end;
   gap: 5px;
   width: 44px;
   height: 44px;
-  padding: 0 11px;
+  padding: 0 12px;
   border: 1px solid var(--glass-border);
   border-radius: 50%;
   background: hsla(0, 0%, 100%, 0.04);
   cursor: pointer;
+  transition: background-color 0.4s $menu-close, border-color 0.4s $menu-close, transform 0.5s $menu-open;
+
+  &:hover {
+    background: hsla(0, 0%, 100%, 0.08);
+    border-color: hsla(256, 100%, 83%, 0.45);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
 
   &__line {
     display: block;
+    width: 100%;
     height: 2px;
     border-radius: 2px;
     background: var(--clr-text-light);
-    transition: transform 0.4s var(--ease), opacity 0.3s var(--ease);
+    // Closing: un-rotate first, then slide apart
+    transition:
+      rotate 0.3s $menu-close,
+      translate 0.3s $menu-close 0.25s,
+      width 0.35s $menu-close,
+      opacity 0.2s $menu-close 0.2s,
+      scale 0.3s $menu-close 0.2s;
+
+    &:nth-child(2) {
+      width: 65%;
+    }
+    &:nth-child(3) {
+      width: 80%;
+    }
+  }
+
+  &:hover .hamburger__line {
+    width: 100%;
   }
 
   @include mq('md') {
@@ -141,74 +175,97 @@
 }
 
 .site-header.is-open .hamburger__line {
+  width: 100%;
+  // Opening: slide together first, then rotate into an X
+  transition:
+    translate 0.25s $menu-open,
+    rotate 0.35s $menu-open 0.22s,
+    width 0.25s $menu-open,
+    opacity 0.15s $menu-open,
+    scale 0.2s $menu-open;
+
   &:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+    translate: 0 7px;
+    rotate: 45deg;
   }
   &:nth-child(2) {
     opacity: 0;
+    scale: 0 1;
   }
   &:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+    translate: 0 -7px;
+    rotate: -45deg;
   }
 }
 
 // ---------- Mobile menu ----------
+// The panel grows out of the top-right corner (where the button sits) as an
+// expanding circle, and shrinks back into that corner when it closes.
 @media (max-width: 767.98px) {
   .main-nav {
+    --origin: calc(100% - 22px) -32px;
     position: absolute;
     top: calc(100% + 10px);
     left: 0;
     right: 0;
     padding: 1rem;
     border-radius: var(--radius-lg);
-    background: hsla(266, 45%, 9%, 0.92);
+    background: hsla(266, 45%, 9%, 0.94);
     border: 1px solid var(--glass-border);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
-    opacity: 0;
+    clip-path: circle(0 at var(--origin));
     visibility: hidden;
-    transform: translateY(-10px) scale(0.98);
-    transform-origin: top center;
-    transition: opacity 0.35s var(--ease), transform 0.45s var(--ease), visibility 0s linear 0.45s;
+    // Closing: links fade out first, then the panel folds into the corner
+    transition:
+      clip-path 0.55s $menu-close 0.12s,
+      visibility 0s linear 0.67s;
   }
 
   .site-header.is-open .main-nav {
-    opacity: 1;
+    clip-path: circle(150% at var(--origin));
     visibility: visible;
-    transform: none;
-    transition: opacity 0.35s var(--ease), transform 0.45s var(--ease), visibility 0s;
+    transition:
+      clip-path 0.7s $menu-open,
+      visibility 0s;
   }
 
   .main-nav__list {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 0.25rem;
 
     li {
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+      transform: translate(12px, -6px);
+      transition: opacity 0.2s $menu-close, transform 0.25s $menu-close;
+    }
+
+    li:last-child {
+      align-self: stretch;
     }
   }
 
   .site-header.is-open .main-nav__list li {
     opacity: 1;
     transform: none;
+    transition: opacity 0.4s $menu-open, transform 0.5s $menu-open;
 
     @for $i from 1 through 5 {
       &:nth-child(#{$i}) {
-        transition-delay: #{0.04s * $i};
+        transition-delay: #{0.12s + 0.05s * $i};
       }
     }
   }
 
+  // Links are only as wide as their text, so the underline matches the word
   .main-nav__link {
-    width: 100%;
     font-size: 1.15rem;
     border-radius: var(--radius-md);
   }
 
   .main-nav__link--resume {
+    width: 100%;
     margin: 0.5rem 0 0;
     justify-content: center;
 

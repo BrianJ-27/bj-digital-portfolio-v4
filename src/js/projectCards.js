@@ -49,7 +49,7 @@ function createCard({ image, altText, title, liveLink, techTools, copy, gitLink,
         <p class="card__copy">${copy}</p>
         <p class="card__actions">
           <a href="${liveLink}" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Live Link<span class="sr-only"> for ${title}</span></a>
-          ${hasCode ? `<a href="${gitLink}" class="btn btn--ghost btn--sm" target="_blank" rel="noopener noreferrer">View Code<span class="sr-only"> for ${title}</span></a>` : ''}
+          <a href="${gitLink}" class="btn btn--ghost btn--sm"${hasCode ? ' target="_blank" rel="noopener noreferrer"' : ''}>View Code<span class="sr-only"> for ${title}</span></a>
         </p>
       </article>
     </li>

@@ -16,7 +16,11 @@ export default function setupInPageLinks() {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     const id = link.getAttribute('href').slice(1);
-    if (!id) return;
+    // A bare "#" (a project with no code link yet) shouldn't jump the page.
+    if (!id) {
+      event.preventDefault();
+      return;
+    }
     const target = document.getElementById(id);
     if (!target) return;
 
