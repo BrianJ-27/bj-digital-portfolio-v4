@@ -35,9 +35,17 @@
     gap: 0.75rem 0.5rem;
     margin-top: 2.25rem;
 
-    li:nth-child(3) {
+    > li:nth-child(3) {
       margin-left: 0.25rem;
     }
+  }
+
+  // The three social icons always stay together on one row
+  &__socials {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
   }
 }
 
